@@ -8,7 +8,7 @@ getDb();
 seedDatabase();
 
 const app = createApp();
-const server = app.listen(PORT, '127.0.0.1', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  CampusHub — All Resources in One Place`);
   console.log(`  Server running at: http://localhost:${PORT}`);
   console.log(`  API health check:  http://localhost:${PORT}/api/health\n`);
