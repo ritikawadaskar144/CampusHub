@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register — CampusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="auth">
+  <header id="site-header"></header>
+  <main class="hero-bg py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-100 px-3 py-1 rounded-full mb-4">Secure Authentication</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight mb-4">Welcome to <span class="brand-text-gradient">CampusHub</span></h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Sign in or register to unlock your personal SQLite-backed student dashboard, save bookmarks, track downloads, manage your study checklist, and upload notes for classmates.</p>
+        <ul class="space-y-3 text-sm text-slate-600">
+          <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-md bg-blue-100 text-blue-700 grid place-items-center shrink-0 mt-0.5">&#10003;</span><span>Passwords hashed securely with <strong>bcrypt</strong> (cost 12) on the server.</span></li>
+          <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-md bg-purple-100 text-purple-700 grid place-items-center shrink-0 mt-0.5">&#10003;</span><span>Sessions stored in <strong>HttpOnly, SameSite=Lax</strong> signed JWT cookies.</span></li>
+          <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 grid place-items-center shrink-0 mt-0.5">&#10003;</span><span>Rate-limited login &amp; registration endpoints backed by SQLite.</span></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="surface-card p-6 sm:p-8 shadow-soft">
+          <div id="already-signed-in" class="hidden mb-4 rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-xs text-blue-900"></div>
+          <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-6" role="tablist">
+            <button type="button" id="tab-login" class="py-2.5 rounded-xl text-sm font-semibold bg-white text-blue-700 shadow-sm">Sign In</button>
+            <button type="button" id="tab-register" class="py-2.5 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-700">Register</button>
+          </div>
+          <div id="auth-error" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
+
+          <form id="login-form" class="space-y-4">
+            <div><label class="field-label" for="login-email">Email Address</label><input id="login-email" type="email" required autocomplete="email" placeholder="student@college.edu" class="field-input"></div>
+            <div>
+              <label class="field-label" for="login-password">Password</label>
+              <div class="relative">
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="field-input pr-16">
+                <button type="button" data-toggle-pw="login-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-blue-600">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary w-full !py-3">Sign In</button>
+          </form>
+
+          <form id="register-form" class="hidden space-y-4">
+            <div><label class="field-label" for="reg-name">Full Name</label><input id="reg-name" type="text" required autocomplete="name" placeholder="e.g., Ananya Verma" class="field-input"></div>
+            <div><label class="field-label" for="reg-email">College Email</label><input id="reg-email" type="email" required autocomplete="email" placeholder="ananya@college.edu" class="field-input"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="field-label" for="reg-branch">Branch</label><select id="reg-branch" class="field-input"><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option><option>EE</option><option>Common</option></select></div>
+              <div><label class="field-label" for="reg-sem">Semester</label><select id="reg-sem" class="field-input"><option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4" selected>Sem 4</option><option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option></select></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="reg-password">Password (8+ chars)</label>
+                <div class="relative">
+                  <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create password" class="field-input pr-14">
+                  <button type="button" data-toggle-pw="reg-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-blue-600">Show</button>
+                </div>
+              </div>
+              <div><label class="field-label" for="reg-confirm">Confirm Password</label><input id="reg-confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Repeat password" class="field-input"></div>
+            </div>
+            <button type="submit" class="btn-primary w-full !py-3">Create Student Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/auth.js"></script>
+</body>
+</html>

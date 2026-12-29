@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — CampusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="dashboard">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero-bg border-b border-slate-200/80 py-11">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium text-slate-500 mb-2"><a href="index.html" class="hover:text-blue-600">Home</a> / Dashboard</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Student <span class="brand-text-gradient">Dashboard</span></h1>
+          <p class="text-slate-600 mt-2">Your profile, saved resources, uploads, download log, and SQLite-backed study checklist.</p>
+        </div>
+        <button type="button" data-open-upload class="btn-primary shrink-0">Upload Resource</button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div id="dash-auth-gate" class="hidden max-w-lg mx-auto surface-card p-8 text-center">
+        <div class="w-14 h-14 rounded-2xl brand-gradient text-white grid place-items-center mx-auto mb-4 shadow-brand">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Sign In to Access Your Dashboard</h2>
+        <p class="text-sm text-slate-600 mb-6">Your bookmarks, uploaded files, profile settings, and study checklist are securely tied to your authenticated CampusHub account.</p>
+        <div class="flex items-center justify-center gap-3 flex-wrap">
+          <a href="auth.html?next=/dashboard.html" class="btn-primary">Sign In</a>
+          <a href="auth.html?next=/dashboard.html#register" class="btn-secondary">Create Account</a>
+        </div>
+      </div>
+
+      <div id="dash-content" class="hidden space-y-7">
+        <div class="surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="dash-avatar" class="w-14 h-14 rounded-2xl brand-gradient text-white font-display font-extrabold text-xl grid place-items-center shadow-brand shrink-0">ST</div>
+            <div>
+              <h2 id="dash-name" class="font-display font-bold text-xl text-slate-900">Student</h2>
+              <p id="dash-email" class="text-xs text-slate-500"></p>
+              <p id="dash-meta" class="text-sm text-slate-600 mt-0.5"></p>
+            </div>
+          </div>
+          <button type="button" id="edit-profile-btn" class="btn-secondary shrink-0">Edit Profile</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-card p-5"><div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Saved Bookmarks</div><div id="stat-bm" class="font-display font-extrabold text-3xl text-purple-600 mt-1">0</div></div>
+          <div class="surface-card p-5"><div class="text-xs font-semibold uppercase tracking-wide text-slate-400">My Uploads</div><div id="stat-up" class="font-display font-extrabold text-3xl text-blue-600 mt-1">0</div></div>
+          <div class="surface-card p-5"><div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Downloads</div><div id="stat-dl" class="font-display font-extrabold text-3xl text-emerald-600 mt-1">0</div></div>
+          <div class="surface-card p-5"><div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Checklist Done</div><div id="stat-prog" class="font-display font-extrabold text-3xl text-amber-600 mt-1">0%</div></div>
+        </div>
+
+        <div class="flex flex-wrap gap-1 border-b border-slate-200">
+          <button type="button" data-dash-tab="bookmarks" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-blue-600 text-blue-700">Saved Resources</button>
+          <button type="button" data-dash-tab="uploads" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-blue-600">My Uploads</button>
+          <button type="button" data-dash-tab="downloads" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-blue-600">Download History</button>
+          <button type="button" data-dash-tab="tasks" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-blue-600">Study Checklist</button>
+        </div>
+
+        <div data-dash-panel="bookmarks"><div id="dash-bookmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>
+        <div data-dash-panel="uploads" class="hidden"><div id="dash-uploads-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>
+        <div data-dash-panel="downloads" class="hidden">
+          <div class="surface-card overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+                <tr><th class="py-3 px-4">Resource</th><th class="py-3 px-4">Category</th><th class="py-3 px-4">Subject</th><th class="py-3 px-4">Date</th></tr>
+              </thead>
+              <tbody id="dash-downloads-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div data-dash-panel="tasks" class="hidden">
+          <div class="surface-card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-lg text-slate-900">Exam Preparation Checklist</h3>
+              <span id="task-progress-label" class="text-xs font-semibold text-slate-500"></span>
+            </div>
+            <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden"><div id="task-progress-fill" class="h-full brand-gradient rounded-full transition-all duration-300" style="width:0%"></div></div>
+            <form id="task-form" class="flex flex-col sm:flex-row gap-2.5">
+              <label for="task-input" class="sr-only">Add study task</label>
+              <input id="task-input" type="text" placeholder="Add a revision task (e.g., Practice Dijkstra in C++)" class="field-input flex-1">
+              <button type="submit" class="btn-primary shrink-0">Add Task</button>
+            </form>
+            <ul id="task-list" class="space-y-2.5"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="profile-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="font-display font-bold text-lg text-slate-900">Edit Student Profile</h2>
+        <button type="button" data-close-modal="profile-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">&times;</button>
+      </div>
+      <form id="profile-form">
+        <div class="p-6 space-y-4">
+          <div><label class="field-label" for="prof-name">Full Name</label><input id="prof-name" type="text" class="field-input" required></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="field-label" for="prof-branch">Branch</label><select id="prof-branch" class="field-input"><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option><option>EE</option><option>Common</option></select></div>
+            <div><label class="field-label" for="prof-sem">Semester</label><select id="prof-sem" class="field-input"><option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option><option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option></select></div>
+          </div>
+          <div><label class="field-label" for="prof-bio">Short Bio (Optional)</label><textarea id="prof-bio" rows="2" maxlength="240" class="field-input" placeholder="e.g., Third-year CSE student passionate about systems &amp; web dev."></textarea></div>
+        </div>
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" data-close-modal="profile-modal" class="btn-secondary !py-2">Cancel</button>
+          <button type="submit" class="btn-primary !py-2">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>

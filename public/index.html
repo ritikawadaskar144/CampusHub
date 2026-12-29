@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHub — All Resources in One Place</title>
+  <meta name="description" content="CampusHub helps college students access, organize, upload, download, and share study notes, PYQs, practical files, assignments, and programming resources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero-bg border-b border-slate-200/80 py-14 sm:py-20 lg:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-100 shadow-sm text-xs font-semibold text-blue-700 mb-5">
+            <span class="w-2 h-2 rounded-full brand-gradient"></span>
+            <span>Welcome to CampusHub &mdash; All Resources in One Place</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-slate-900 leading-[1.08] tracking-tight mb-5">
+            Your College <span class="brand-text-gradient">Study Notes, PYQs &amp; Lab Files</span> — Organized.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-7">
+            Access verified subject-wise notes, previous year question papers, practical files, assignments, and programming resources for C, C++, Java, Python, and Web Development. Upload, bookmark, and download in one click.
+          </p>
+
+          <div id="hero-search-wrap" class="relative max-w-xl mb-4">
+            <form id="hero-search-form" role="search" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white border border-slate-200 rounded-2xl p-2 shadow-soft focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition-all">
+              <div class="flex items-center flex-1 gap-2 pl-2.5">
+                <svg class="w-5 h-5 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <label for="hero-search-input" class="sr-only">Search study resources</label>
+                <input id="hero-search-input" type="search" autocomplete="off" placeholder="Search DSA notes, 2025 PYQs, C++ STL, SQL lab..." class="w-full py-2 text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none">
+              </div>
+              <button type="submit" class="btn-primary !py-2.5 !px-5">Search</button>
+            </form>
+            <div id="hero-search-dropdown" class="hidden absolute top-[calc(100%+8px)] inset-x-0 z-30 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-8">
+            <span class="font-medium">Popular:</span>
+            <a href="notes.html?subject=DSA" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700 transition-colors">DSA</a>
+            <a href="pyq.html?year=2025" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700 transition-colors">2025 PYQs</a>
+            <a href="practicals.html" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700 transition-colors">Lab Manuals</a>
+            <a href="programming.html?lang=C%2B%2B" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700 transition-colors">C++ STL</a>
+            <a href="programming.html?lang=Python" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700 transition-colors">Python</a>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="notes.html" class="btn-primary !py-3 !px-6">Explore Resources &rarr;</a>
+            <button type="button" data-open-upload class="btn-secondary !py-3 !px-6">Upload Material</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative hidden sm:block">
+          <div class="float-gentle hidden md:flex items-center gap-2.5 absolute -top-5 -right-2 z-20 bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 shadow-soft text-xs font-semibold text-slate-700">
+            <span class="w-7 h-7 rounded-lg brand-gradient text-white grid place-items-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Real SQLite Backend</span>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-soft space-y-3.5">
+            <div class="flex items-center justify-between pb-2">
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100">Student Workspace</span>
+            </div>
+
+            <a href="notes.html" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-200 hover:bg-blue-50/40 transition-all">
+              <span class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 grid place-items-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div>
+                <div class="font-display font-bold text-sm text-slate-900">Subject-Wise Study Notes</div>
+                <div class="text-xs text-slate-500">DSA, OS, DBMS, CN, Math &amp; more</div>
+              </div>
+            </a>
+
+            <a href="pyq.html" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-purple-200 hover:bg-purple-50/40 transition-all">
+              <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 grid place-items-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <div>
+                <div class="font-display font-bold text-sm text-slate-900">Previous Year Papers</div>
+                <div class="text-xs text-slate-500">Mid-Sem &amp; End-Sem exam archives</div>
+              </div>
+            </a>
+
+            <a href="programming.html" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:bg-indigo-50/40 transition-all">
+              <span class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 grid place-items-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div>
+                <div class="font-display font-bold text-sm text-slate-900">Programming Tracks</div>
+                <div class="text-xs text-slate-500">C, C++, Java, Python &amp; Web Dev</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="float-gentle-delay hidden md:flex items-center gap-2.5 absolute -bottom-5 -left-4 z-20 bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 shadow-soft text-xs font-semibold text-slate-700">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 grid place-items-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <span>Real Uploads &amp; Downloads</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-50/80 border-b border-slate-200/80 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="surface-card p-4 text-center">
+          <div id="stat-notes" class="font-display font-extrabold text-2xl brand-text-gradient">—</div>
+          <div class="text-xs font-medium text-slate-500 mt-1">Study Notes</div>
+        </div>
+        <div class="surface-card p-4 text-center">
+          <div id="stat-pyq" class="font-display font-extrabold text-2xl brand-text-gradient">—</div>
+          <div class="text-xs font-medium text-slate-500 mt-1">PYQ Papers</div>
+        </div>
+        <div class="surface-card p-4 text-center">
+          <div id="stat-practicals" class="font-display font-extrabold text-2xl brand-text-gradient">—</div>
+          <div class="text-xs font-medium text-slate-500 mt-1">Practicals &amp; Assignments</div>
+        </div>
+        <div class="surface-card p-4 text-center">
+          <div id="stat-programming" class="font-display font-extrabold text-2xl brand-text-gradient">—</div>
+          <div class="text-xs font-medium text-slate-500 mt-1">Coding Guides</div>
+        </div>
+        <div class="surface-card p-4 text-center col-span-2 sm:col-span-1">
+          <div id="stat-downloads" class="font-display font-extrabold text-2xl brand-text-gradient">—</div>
+          <div class="text-xs font-medium text-slate-500 mt-1">Total Downloads</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-100 px-3 py-1 rounded-full mb-3">Academic Hubs</span>
+          <h2 class="font-display font-extrabold text-3xl text-slate-900">Everything You Need for Every Semester</h2>
+          <p class="text-slate-600 mt-2.5">Jump straight into structured study categories tailored for college students.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a href="notes.html" class="surface-card p-6 hover:-translate-y-1 hover:shadow-soft hover:border-blue-200 group flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 grid place-items-center mb-4"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Study Notes</h3>
+            <p class="text-sm text-slate-600 mb-4 flex-1">Subject-wise unit summaries, formula sheets, and exam revision packs.</p>
+            <span class="text-sm font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">Browse Notes &rarr;</span>
+          </a>
+
+          <a href="pyq.html" class="surface-card p-6 hover:-translate-y-1 hover:shadow-soft hover:border-purple-200 group flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 grid place-items-center mb-4"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">PYQ Archive</h3>
+            <p class="text-sm text-slate-600 mb-4 flex-1">Mid-Sem and End-Sem question papers filtered by year and branch.</p>
+            <span class="text-sm font-semibold text-purple-600 group-hover:translate-x-1 transition-transform">View Papers &rarr;</span>
+          </a>
+
+          <a href="practicals.html" class="surface-card p-6 hover:-translate-y-1 hover:shadow-soft hover:border-emerald-200 group flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 grid place-items-center mb-4"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Practicals &amp; Assignments</h3>
+            <p class="text-sm text-slate-600 mb-4 flex-1">Lab manuals, solved assignment sets, breadboard guides, and viva Q&amp;A.</p>
+            <span class="text-sm font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">Open Manuals &rarr;</span>
+          </a>
+
+          <a href="programming.html" class="surface-card p-6 hover:-translate-y-1 hover:shadow-soft hover:border-indigo-200 group flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 grid place-items-center mb-4"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Programming Hub</h3>
+            <p class="text-sm text-slate-600 mb-4 flex-1">Curated code templates for C, C++, Java, Python, and Web Development.</p>
+            <span class="text-sm font-semibold text-indigo-600 group-hover:translate-x-1 transition-transform">Explore Code &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-slate-50 border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-2.5">Top Picks</span>
+            <h2 class="font-display font-extrabold text-3xl text-slate-900">Featured Campus Materials</h2>
+            <p class="text-slate-600 mt-1.5">Loaded live from the SQLite database — preview, bookmark, or download directly.</p>
+          </div>
+          <a href="notes.html" class="btn-secondary shrink-0">View Full Library</a>
+        </div>
+        <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="col-span-full text-center py-10 text-sm text-slate-500">Loading featured resources...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="brand-gradient rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-soft relative overflow-hidden">
+          <div class="relative z-10 max-w-xl">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-2.5">Ready to Organize Your Semester?</h2>
+            <p class="text-blue-100 text-sm sm:text-base">Create a free student account to bookmark notes, track your exam checklist, and upload your own study materials securely.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-3 shrink-0">
+            <a href="auth.html#register" class="px-6 py-3 rounded-xl bg-white text-blue-700 font-semibold text-sm shadow-sm hover:bg-blue-50 transition-all">Create Free Account</a>
+            <button type="button" data-open-upload class="px-6 py-3 rounded-xl bg-white/15 border border-white/30 text-white font-semibold text-sm hover:bg-white/25 transition-all">Upload Resources</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

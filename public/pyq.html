@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previous Year Question Papers — CampusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="pyq" data-library-category="pyq">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero-bg border-b border-slate-200/80 py-11">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium text-slate-500 mb-2"><a href="index.html" class="hover:text-blue-600">Home</a> / PYQs</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Previous Year <span class="brand-text-gradient">Question Papers</span></h1>
+          <p class="text-slate-600 mt-2 max-w-2xl">Mid-Sem and End-Sem university papers organized by year, branch, and semester.</p>
+        </div>
+        <button type="button" data-open-upload class="btn-primary shrink-0">Contribute PYQ</button>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+      <div class="surface-card p-4 mb-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+        <div class="lg:col-span-4 relative">
+          <input id="filter-search" type="search" placeholder="Search PYQ by subject or year..." class="field-input pl-9">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="lg:col-span-2"><select id="filter-branch" class="field-input" aria-label="Branch"><option value="">All Branches</option><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option><option>EE</option><option>Common</option></select></div>
+        <div class="lg:col-span-2"><select id="filter-semester" class="field-input" aria-label="Semester"><option value="">All Semesters</option><option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option><option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option></select></div>
+        <div class="lg:col-span-3"><select id="filter-extra" class="field-input" aria-label="Year"></select></div>
+        <div class="lg:col-span-1"><button type="button" id="filter-reset" class="btn-secondary w-full !px-3">Reset</button></div>
+      </div>
+      <div id="quick-pills" class="flex flex-wrap gap-2 mb-5"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-sm text-slate-600">
+        <span id="results-count">Loading papers...</span>
+        <div class="flex items-center gap-2">
+          <label for="filter-sort" class="text-xs text-slate-500">Sort:</label>
+          <select id="filter-sort" class="field-input !w-auto !py-1.5 !text-xs"><option value="popular">Most Downloaded</option><option value="year">Newest Year</option><option value="newest">Recently Uploaded</option><option value="title">Title (A–Z)</option></select>
+        </div>
+      </div>
+      <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/library.js"></script>
+</body>
+</html>

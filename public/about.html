@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — CampusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero-bg border-b border-slate-200/80 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-medium text-slate-500 mb-2"><a href="index.html" class="hover:text-blue-600">Home</a> / About Us</p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">About <span class="brand-text-gradient">CampusHub</span></h1>
+        <p class="text-slate-600 mt-2 max-w-2xl">All Resources in One Place — built to turn messy college drives and chat threads into one calm, searchable academic hub.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">Our Mission</span>
+        <h2 class="font-display font-extrabold text-3xl text-slate-900">Built by students who were tired of lost PDFs before exams.</h2>
+        <p class="text-slate-600 leading-relaxed">CampusHub brings together subject-wise study notes, previous year question papers, practical files, assignments, and language-specific programming guides in a single full-stack platform powered by Node.js, Express.js, SQLite, and Tailwind CSS.</p>
+        <p class="text-slate-600 leading-relaxed">Every account uses real bcrypt password hashing and HttpOnly session cookies, and every uploaded file is validated, stored safely on disk with randomized UUID names, and served cleanly with download tracking.</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="notes.html" class="btn-primary">Browse Library</a>
+          <a href="contact.html" class="btn-secondary">Contact Our Team</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="surface-card p-6"><h3 class="font-display font-bold text-slate-900 mb-1.5">Searchable Archive</h3><p class="text-sm text-slate-600">Instant SQLite filtering by branch, semester, subject, year, and coding language.</p></div>
+        <div class="surface-card p-6"><h3 class="font-display font-bold text-slate-900 mb-1.5">Real Authentication</h3><p class="text-sm text-slate-600">Zero fake logins — bcrypt + HttpOnly JWT cookies protect every private route.</p></div>
+        <div class="surface-card p-6"><h3 class="font-display font-bold text-slate-900 mb-1.5">Safe File Uploads</h3><p class="text-sm text-slate-600">Multer allowlists file types, limits size to 15 MB, and strips risky filenames.</p></div>
+        <div class="surface-card p-6"><h3 class="font-display font-bold text-slate-900 mb-1.5">Student-First Design</h3><p class="text-sm text-slate-600">Clean white UI with blue &amp; purple accents built responsively for every screen.</p></div>
+      </div>
+    </section>
+
+    <section class="bg-slate-50 border-t border-slate-200/80 py-14">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 text-center mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <div class="surface-card overflow-hidden">
+            <button type="button" data-faq-trigger aria-expanded="true" class="w-full px-5 py-4 text-left flex items-center justify-between font-display font-bold text-sm text-slate-900"><span>Do I need an account to browse and download notes?</span><svg class="w-4 h-4 text-blue-600 rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="px-5 pb-4 text-sm text-slate-600">No! Anyone can browse, preview, and download academic resources. You only need a free student account to upload files, save bookmarks, log your download history, and use the study checklist.</div>
+          </div>
+          <div class="surface-card overflow-hidden">
+            <button type="button" data-faq-trigger aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between font-display font-bold text-sm text-slate-900"><span>Where are accounts and uploaded files stored?</span><svg class="w-4 h-4 text-blue-600 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="hidden px-5 pb-4 text-sm text-slate-600">Structured records are persisted in SQLite (<code>data/campushub.db</code>). Uploaded files are safely saved under <code>uploads/</code> using randomized UUID filenames.</div>
+          </div>
+          <div class="surface-card overflow-hidden">
+            <button type="button" data-faq-trigger aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between font-display font-bold text-sm text-slate-900"><span>What file types can students upload?</span><svg class="w-4 h-4 text-blue-600 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="hidden px-5 pb-4 text-sm text-slate-600">PDF, DOC/DOCX, PPT/PPTX, TXT, MD, CSV, ZIP, and source code files (<code>.c</code>, <code>.cpp</code>, <code>.java</code>, <code>.py</code>, <code>.js</code>, <code>.html</code>, <code>.css</code>, <code>.sql</code>), up to 15 MB per file.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/contact.js"></script>
+</body>
+</html>
